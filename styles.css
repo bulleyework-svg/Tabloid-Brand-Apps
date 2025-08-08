@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0e0e0f;color:#eaeaea;font-family:-apple-system,BlinkMacSystemFont,Inter,Roboto,Arial,sans-serif}
+header{position:sticky;top:0;background:#0e0e0f;border-bottom:1px solid #1f1f22;padding:12px 12px 6px}
+h1{margin:0 0 8px 0;font-size:18px;letter-spacing:.4px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+.tab-btn{border:1px solid #2a2a2e;background:#17171a;color:#eaeaea;border-radius:10px;padding:8px 10px;font-size:13px}
+.tab-btn.active{background:#202024}
+main{padding:12px}
+.card{background:#151517;border:1px solid #222226;border-radius:12px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 10px 0;font-size:16px}
+.row{display:flex;align-items:center}
+.gap{gap:8px;flex-wrap:wrap}
+.end{justify-content:flex-end}
+input,button{font-size:14px;border-radius:10px}
+input{background:#121214;border:1px solid #2a2a2e;color:#eaeaea;padding:10px}
+button{border:1px solid #2a2a2e;background:#1a1a1d;color:#eaeaea;padding:10px 12px}
+button:hover{background:#212124}
+button.danger{border-color:#3a2222;background:#241a1a}
+.label{font-size:12px;opacity:.7}
+.muted{opacity:.7;font-size:12px}
+.task-list,.log-list,.stock-list,.contact-list{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid #222226;border-radius:10px;background:#121214}
+.task .meta{display:flex;gap:8px;align-items:center;opacity:.9}
+.badge{border:1px solid #2a2a2e;background:#1a1a1d;border-radius:8px;padding:4px 8px;font-size:12px}
+.task .done{text-decoration:line-through;opacity:.6}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.log-item{padding:8px 10px;border:1px solid #222226;border-radius:10px;background:#121214;display:flex;justify-content:space-between;gap:10px}
+.stock-item{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid #222226;border-radius:10px;background:#121214}
+.qty{display:flex;align-items:center;gap:6px}
+.contact{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid #222226;border-radius:10px;background:#121214}
+footer{position:sticky;bottom:0;background:#0e0e0f;padding:10px;border-top:1px solid #1f1f22;display:flex;justify-content:center}
+.tab{display:none}
+.tab.active{display:block}

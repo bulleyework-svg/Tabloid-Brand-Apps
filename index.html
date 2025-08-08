@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TABLOID · Ops</title>
+  <meta name="theme-color" content="#0e0e0f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>TABLOID · Ops</h1>
+  <nav>
+    <button class="tab-btn active" data-tab="today">Сегодня</button>
+    <button class="tab-btn" data-tab="log">Логистика</button>
+    <button class="tab-btn" data-tab="stock">Склад</button>
+    <button class="tab-btn" data-tab="contacts">Контакты</button>
+    <button class="tab-btn" data-tab="settings">Настройки</button>
+  </nav>
+</header>
+
+<main>
+  <!-- Сегодня -->
+  <section id="today" class="tab active">
+    <div class="card">
+      <h2>Маршрут дня</h2>
+      <div id="todayList" class="task-list"></div>
+      <div class="row gap">
+        <input id="taskTime" type="time">
+        <input id="taskPlace" type="text" placeholder="Место (Печатники / Производство / Офис)">
+      </div>
+      <div class="row gap">
+        <input id="taskNote" type="text" placeholder="Заметка (что сделать)">
+        <button id="addTask">Добавить</button>
+      </div>
+      <div class="quick-actions">
+        <button data-qa="pickup_print">Забрал у печатников</button>
+        <button data-qa="to_prod">Отвёз на производство</button>
+        <button data-qa="pickup_prod">Забрал с производства</button>
+        <button data-qa="to_office">Отвёз в офис</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Логистика -->
+  <section id="log" class="tab">
+    <div class="card">
+      <h2>Журнал</h2>
+      <div class="row gap">
+        <input id="logInput" type="text" placeholder="Событие / комментарий">
+        <button id="addLog">Записать</button>
+      </div>
+      <div id="logList" class="log-list"></div>
+      <div class="row end gap">
+        <button id="exportBtn">Экспорт</button>
+        <input type="file" id="importFile" accept="application/json" hidden>
+        <button id="importBtn">Импорт</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Склад -->
+  <section id="stock" class="tab">
+    <div class="card">
+      <h2>Позиции</h2>
+      <input id="stockSearch" type="text" placeholder="Поиск по названию / SKU">
+      <div id="stockList" class="stock-list"></div>
+      <div class="row gap">
+        <input id="sku" type="text" placeholder="SKU">
+        <input id="title" type="text" placeholder="Название">
+      </div>
+      <div class="row gap">
+        <input id="size" type="text" placeholder="Размер">
+        <input id="qty" type="number" placeholder="Кол-во" value="0">
+        <button id="addItem">Добавить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section id="contacts" class="tab">
+    <div class="card">
+      <h2>Точки и люди</h2>
+      <div id="contactsList" class="contact-list"></div>
+      <div class="row gap">
+        <input id="cName" type="text" placeholder="Название / Имя">
+        <input id="cPhone" type="tel" placeholder="Телефон">
+      </div>
+      <div class="row gap">
+        <input id="cAddress" type="text" placeholder="Адрес (для карт)">
+        <input id="cNote" type="text" placeholder="Заметка">
+        <button id="addContact">Добавить</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Настройки -->
+  <section id="settings" class="tab">
+    <div class="card">
+      <h2>Настройки</h2>
+      <label class="label">Быстрые кнопки → в какое место писать</label>
+      <div class="row gap">
+        <input id="place_print" type="text" placeholder="Печатники">
+        <input id="place_prod" type="text" placeholder="Производство">
+        <input id="place_office" type="text" placeholder="Офис">
+      </div>
+      <div class="row gap">
+        <button id="saveSettings">Сохранить</button>
+        <button class="danger" id="wipe">Очистить всё</button>
+      </div>
+      <p class="muted">Данные хранятся локально на устройстве (offline).</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <button id="installBtn" hidden>Установить</button>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
